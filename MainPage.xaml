@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:OOP3.ViewModels"
+             x:Class="OOP3.MainPage">
+
+    <VerticalStackLayout BackgroundColor="#F0E6F7">
+        <Grid RowDefinitions="Auto, *">
+            <Grid Grid.Row ="0" RowDefinitions="Auto, Auto, Auto, Auto" ColumnDefinitions="0.20*,0.20*, 0.20*, 0.40*" Padding="10">
+                <Button Text="Show Info" Command="{Binding ShowClickedCommand}" Grid.Row="0" Grid.Column="0" Margin="2" BackgroundColor="#B57EDC" TextColor="White" FontAttributes="Bold"/>
+                <Button Text="Select JSON File" Command="{Binding Load_JSONCommand}" Grid.Row="0" Grid.Column="1" Margin="5" BackgroundColor="#B57EDC" TextColor="White" FontAttributes="Bold"/>
+                <Button Text="Deserialize" Command ="{Binding DeserializeCommand}" Grid.Row="0" Grid.Column="2" Margin="5" BackgroundColor="#B57EDC" TextColor="White" FontAttributes="Bold"/>
+                <Button Text="Add Data" Command="{Binding OpenAddModalWinCommand}" Grid.Row="1" Grid.Column="0" Margin="5" BackgroundColor="#B57EDC" TextColor="White" FontAttributes="Bold"/>
+                <Button Text="Edit Data" Command="{Binding OpenEditModalWinCommand}" Grid.Row="1" Grid.Column="1" Margin="5" BackgroundColor="#B57EDC" TextColor="White" FontAttributes="Bold" />
+                <Button Text="Delete Data" Command="{Binding DeleteCommand}" Grid.Row="1" Grid.Column="2" Margin="5" Background="#B57EDC" TextColor="White" FontAttributes="Bold" />
+                <Button Text="Serialize" Command="{Binding SerializeCommand}" Grid.Row="2" Grid.Column="0" Margin="5" Background="#B57EDC" TextColor="White" FontAttributes="Bold" />
+                <Button Text="Export" Command="{Binding ExportCommand}" Grid.Row="2" Grid.Column="1" Margin="5" BackgroundColor="#B57EDC" TextColor="White" FontAttributes="Bold" />
+                <Button Text="Exit" Command="{Binding ExitCommand}" Grid.Row="2" Grid.Column="2" Margin="5" BackgroundColor="#B57EDC" TextColor="White" FontAttributes="Bold" />
+                <Button Text="Clear" Command="{Binding ClearCommand}" Grid.Row="3" Grid.Column="0" Margin="5" Background="#B57EDC" TextColor="White" FontAttributes="Bold" />
+                <Picker Title="Search by name" Grid.Row="0" Grid.Column="3" ItemsSource="{Binding PickerValues1}" SelectedItem = "{Binding SelectedValue1}" SelectedIndex="{Binding PickerIndex1, Mode=TwoWay}" Margin="5" Background="#B57EDC" TitleColor="#B57EDC" TextColor="White" FontAttributes="Bold" />
+                <Picker Title="Search by faculty" Grid.Row="1" Grid.Column="3" ItemsSource="{Binding PickerValues2}" SelectedItem = "{Binding SelectedValue2}" SelectedIndex="{Binding PickerIndex2, Mode=TwoWay}" Margin="5" Background="#B57EDC" TitleColor="#B57EDC" TextColor="White" FontAttributes="Bold" />
+                <Picker Title="Search by department" Grid.Row="2" Grid.Column="3" ItemsSource="{Binding PickerValues3}" SelectedItem = "{Binding SelectedValue3}" SelectedIndex="{Binding PickerIndex3, Mode=TwoWay}" Margin="5" Background="#B57EDC" TitleColor="#B57EDC" TextColor="White" FontAttributes="Bold" />
+            </Grid>
+            <Grid Grid.Row ="1" RowDefinitions="Auto,*" ColumnDefinitions="0.8*, 0.30*" Padding="10">
+                <Grid Grid.Column="0">
+                    <Grid RowDefinitions ="Auto, *">
+                        <Grid Grid.Row ="0" IsVisible="{Binding ChosenTeachers.Count}" ColumnDefinitions="0.15*,0.25*,0.25*,0.10*,0.1*,0.15*" Padding="5">
+                            <Label Text="Teacher" Grid.Column="0" FontAttributes="Bold"/>
+                            <Label Text="Teacher Information" Grid.Column="1" FontAttributes="Bold"/>
+                            <Label Text="Subject" Grid.Column="2" FontAttributes="Bold"/>
+                            <Label Text="Aud" Grid.Column="3" FontAttributes="Bold"/>
+
+                            <Label Text="Group" Grid.Column="4" FontAttributes="Bold"/>
+                            <Label Text="Students" Grid.Column="5" FontAttributes="Bold"/>
+                        </Grid>
+                        <CollectionView Grid.Row ="1" ItemsSource="{Binding ChosenTeachers}" SelectionMode="None"  HeightRequest="400">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="5" ColumnDefinitions="0.15*,0.25*,0.25*,0.10*,0.10*,0.15*">
+                                        <Label Text="{Binding Name}" Grid.Column="0" Padding="5" />
+                                        <Label Text="{Binding FacultyDepartmentAndPosition}" Grid.Column="1" Padding="5" />
+                                        <Label Text="{Binding StudyPlan.SubjectNameAndHours}" Grid.Column="2" Padding="5" />
+                                        <Label Text="{Binding StudyPlan.AudString}" Grid.Column="3" Padding="5" />
+                                        <Label Text="{Binding StudentGroup.Name}" Grid.Column="4" Padding="5" />
+                                        <Label Text="{Binding StudentGroup.StudentsString}" Grid.Column="5" Padding="5" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Grid>
+                </Grid>
+                <CollectionView ItemsSource="{Binding FilteredTeachers}"
+                                Grid.Column="1"
+                                Grid.Row="0"
+                                ItemsLayout="VerticalGrid, 2" HeightRequest="400">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Button Text="{Binding Name}"
+                                    Margin="5"
+                                    BackgroundColor="#B57EDC"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:MainViewModel}}, Path=chooseTeacherCommand}"
+                                     CommandParameter="{Binding .}"/>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>

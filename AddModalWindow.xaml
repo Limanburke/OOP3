@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="OOP3.AddModalWindow"
+             Title="AddModalWindow">
+
+    <VerticalStackLayout BackgroundColor="#F0E6F7">
+        <Grid ColumnDefinitions="0.1*, *" RowDefinitions="*,*" Margin="5">
+            <Button Text="Close" Command="{Binding CloseModalWinCommand}" BackgroundColor="#B57EDC" TextColor="White" FontAttributes="Bold" />
+        </Grid>
+        <Grid ColumnDefinitions="*,*" RowDefinitions="*" Margin="5">
+            <VerticalStackLayout Grid.Column="0">
+                <Label Text="Teacher" HorizontalOptions="Center" Margin="5" TextColor="Black" FontAttributes="Bold" />
+                <Entry  Placeholder="Teacher name" Text="{Binding Th_name, Mode=TwoWay}" Margin="5" TextColor="Black" FontAttributes="Bold"/>
+                <Entry  Placeholder="Teacher faculty" Text="{Binding Th_facl, Mode=TwoWay}" Margin="5" TextColor="Black" FontAttributes="Bold" />
+                <Entry  Placeholder="Teacher department" Text="{Binding Th_depr, Mode=TwoWay}" Margin="5" TextColor="Black" FontAttributes="Bold" />
+                <Entry  Placeholder="Teacher position" Text="{Binding SelectedPosition, Mode=TwoWay}" Margin="5" TextColor="Black" FontAttributes="Bold" />
+                <Label  Text="Study plan" HorizontalOptions="Center" TextColor="Black" FontAttributes="Bold" />
+                <Entry  Placeholder="Subject name" Text="{Binding SubjName, Mode=TwoWay}" Margin="5" TextColor="Black" FontAttributes="Bold" />
+                <Entry  Placeholder="Hours" Text="{Binding Tmphours, Mode=TwoWay}" Margin="5" TextColor="Black" FontAttributes="Bold" />
+                <Entry  Placeholder="Auditorium" Text="{Binding Tmpaudit, Mode=TwoWay}" Margin="5" TextColor="Black" FontAttributes="Bold" />
+                <Label  Text="Student group" HorizontalOptions="Center" TextColor="Black" FontAttributes="Bold" />
+                <Entry  Placeholder="Group name" Text="{Binding GrpName, Mode=TwoWay}" Margin="5" TextColor="Black" FontAttributes="Bold" />
+                <Entry  Placeholder="Students" Text="{Binding Stud, Mode=TwoWay}" Margin="5" TextColor="Black" FontAttributes="Bold" />
+                <Grid ColumnDefinitions="*,*">
+                    <Button Grid.Column="0" Text="Add" Command="{Binding AddClickedCommand}" Margin="5" BackgroundColor="#B57EDC" TextColor="White" FontAttributes="Bold" />
+                    <Button Grid.Column="1" Text="Clear" Command="{Binding ParamClearCommand}" Margin="5" BackgroundColor="#B57EDC" TextColor="White" FontAttributes="Bold" />
+                </Grid>
+            </VerticalStackLayout>
+            <Label Grid.Column="1" Text="{Binding AddModalOutput}" Margin="5" TextColor="Black" FontAttributes="Bold" />
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>
